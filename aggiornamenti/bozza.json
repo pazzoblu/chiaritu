@@ -1,12 +1,12 @@
 {
-  "versione": "0.5.10-bozza",
-  "data": "2026-12-09",
-  "note": "Dati catastali delle unità, importazione da .xls, leggenda e modelli per l'importazione.",
+  "versione": "0.5.11-bozza",
+  "data": "2026-12-12",
+  "note": "Cruscotto dei condomini, anno contabile non solare e chiusura di prova, prima fase del portale per i condòmini.",
   "file": {
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.10-bozza/LeanCondominio-Setup-0.5.10-bozza.exe",
-      "sha256": "c5b05a0200fed9ac9b44e35c39b12e1340facd960f717cc8861e53665b57e572",
-      "dimensione": 7243745
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.11-bozza/LeanCondominio-Setup-0.5.11-bozza.exe",
+      "sha256": "099723f19bbc558f749e12812b3f321723751da256bec24b112e7c92c6af734c",
+      "dimensione": 7292358
     }
   }
 }
