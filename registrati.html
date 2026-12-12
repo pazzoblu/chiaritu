@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrati – LeanCondominio</title>
+<meta name="description" content="Registra il tuo studio per provare LeanCondominio gratis per 30 giorni, con tutti i condomini che vuoi.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://chiaritu.it/registrati.html">
+<meta name="theme-color" content="#1f5a96">
+<link rel="icon" href="casa.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header>
+  <div class="contenitore">
+    <a class="marchio" href="./">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f5a96"/><path d="M14 30 32 15l18 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 28v21h26V28" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 49V37h8v12" fill="#fff"/><rect x="22" y="31" width="6" height="5" fill="#fff"/><rect x="36" y="31" width="6" height="5" fill="#fff"/></svg>
+      LeanCondominio
+    </a>
+    <nav aria-label="Menu"><ul>
+      <li><a href="./#cosa">Cosa fa</a></li>
+      <li><a href="./#prezzi">Prezzi</a></li>
+      <li><a href="./#scarica">Scarica</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="termini.html">Termini</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="contenuto" class="contenitore documento">
+  <h1>Prova LeanCondominio per 30 giorni</h1>
+  <p class="sotto">Gratis, con il tuo studio e tutti i condomini che vuoi, su un computer. I 30 giorni partono dal primo accesso nel programma. Non serve la carta di credito.</p>
+
+  <div id="esito-ok" class="riquadro-ok" role="status" tabindex="-1" hidden>
+    <h2>Fatto, sei registrato!</h2>
+    <ol>
+      <li><a href="./#scarica">Scarica LeanCondominio</a> e installalo sul computer dello studio.</li>
+      <li>Aprilo e scegli <strong>Accedi</strong>.</li>
+      <li>Entra con <strong id="esito-email"></strong>: con Google o Microsoft se è un loro indirizzo, altrimenti con il codice che ti arriva per email.</li>
+    </ol>
+    <p>Dal primo accesso hai 30 giorni. Potrai aggiungere le persone dello studio dalle Impostazioni e portare i dati dal programma che usi oggi.</p>
+  </div>
+
+  <form id="registrazione" class="modulo" novalidate>
+    <div id="errori" class="riquadro-errore" role="alert" tabindex="-1" hidden></div>
+    <div class="campo">
+      <label for="studio">Nome dello studio</label>
+      <input id="studio" name="studio" autocomplete="organization" required maxlength="120" aria-describedby="aiuto-studio">
+      <span class="aiuto" id="aiuto-studio">Per esempio «Studio Rossi Amministrazioni» o il tuo nome e cognome.</span>
+    </div>
+    <div class="campo">
+      <label for="partita_iva">Partita IVA</label>
+      <input id="partita_iva" name="partita_iva" inputmode="numeric" required maxlength="13" aria-describedby="aiuto-piva">
+      <span class="aiuto" id="aiuto-piva">11 cifre. Ogni partita IVA può fare una sola prova.</span>
+    </div>
+    <div class="campo">
+      <label for="nome">Nome e cognome</label>
+      <input id="nome" name="nome" autocomplete="name" required maxlength="120">
+    </div>
+    <div class="campo">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="aiuto-email">
+      <span class="aiuto" id="aiuto-email">Con questa email entrerai nel programma. Va bene anche un indirizzo Gmail o Outlook.</span>
+    </div>
+    <div class="nascosto" aria-hidden="true">
+      <label for="sito_web">Non compilare questo campo</label>
+      <input id="sito_web" name="sito_web" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="spunta"><input type="checkbox" id="privacy" name="privacy" required>
+      <span>Ho letto e accetto i <a href="termini.html" target="_blank" rel="noopener">termini di servizio</a> e l'<a href="privacy.html" target="_blank" rel="noopener">informativa sulla privacy</a>.</span></label>
+    <button type="submit" class="pulsante">Registrati</button>
+  </form>
+</main>
+<footer>
+  <div class="contenitore">
+    <span>© 2026 LeanCondominio</span>
+    <span><a href="./">Home</a> · <a href="privacy.html">Privacy</a> · <a href="termini.html">Termini di servizio</a> · <a href="cancellazione.html">Cancellazione dei dati</a> · <a href="mailto:gltucceri@gmail.com">Contatti</a></span>
+  </div>
+</footer>
+<script>
+(function () {
+  var URL_REGISTRAZIONE = 'https://hgjkoupuoymmfllaqheb.supabase.co/functions/v1/leancondominio-registrazione';
+  var T = {
+    studio: 'Scrivi il nome dello studio.',
+    partita_iva: 'Scrivi la partita IVA.',
+    nome: 'Scrivi il tuo nome e cognome.',
+    email: 'Scrivi la tua email.',
+    privacy: 'Per registrarti devi accettare termini di servizio e informativa privacy.',
+    non_risponde: 'Il servizio non risponde: riprova tra qualche minuto.',
+    non_raggiungibile: 'Non riesco a raggiungere il servizio: controlla la connessione e riprova.',
+    attendi: 'Un momento…',
+    invia: 'Registrati'
+  };
+  var f = document.getElementById('registrazione');
+  var errori = document.getElementById('errori');
+  function mostraErrore(campo, testo) {
+    errori.textContent = testo;
+    errori.hidden = false;
+    f.querySelectorAll('[aria-invalid]').forEach(function (e) { e.removeAttribute('aria-invalid'); });
+    var c = campo && document.getElementById(campo);
+    if (c) { c.setAttribute('aria-invalid', 'true'); c.focus(); } else { errori.focus(); }
+  }
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var dati = {
+      studio: f.studio.value, partita_iva: f.partita_iva.value, nome: f.nome.value,
+      email: f.email.value, sito_web: f.sito_web.value, privacy: f.privacy.checked
+    };
+    var obbligatori = ['studio', 'partita_iva', 'nome', 'email'];
+    for (var i = 0; i < obbligatori.length; i++) {
+      if (!dati[obbligatori[i]].trim()) { mostraErrore(obbligatori[i], T[obbligatori[i]]); return; }
+    }
+    if (!dati.privacy) { mostraErrore('privacy', T.privacy); return; }
+    var b = f.querySelector('button[type=submit]');
+    b.disabled = true; b.textContent = T.attendi;
+    fetch(URL_REGISTRAZIONE, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) })
+      .then(function (risposta) {
+        return risposta.json().catch(function () { return {}; }).then(function (r) { r.stato = risposta.status; return r; });
+      })
+      .then(function (r) {
+        if (!r.ok) { mostraErrore(r.campo, r.messaggio || T.non_risponde); return; }
+        f.hidden = true;
+        document.getElementById('esito-email').textContent = dati.email.trim().toLowerCase();
+        var ok = document.getElementById('esito-ok');
+        ok.hidden = false; ok.focus();
+        if (window.lcConversione) window.lcConversione();   // conversione Google Ads (solo con consenso)
+      })
+      .catch(function () { mostraErrore('', T.non_raggiungibile); })
+      .finally(function () { b.disabled = false; b.textContent = T.invia; });
+  });
+})();
+</script>
+<script src="consenso.js" defer></script>
+</body>
+</html>

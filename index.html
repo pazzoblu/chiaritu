@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeanCondominio – gestionale per l'amministrazione di condomini (versione in bozza)</title>
+<meta name="description" content="Programma per amministrare condomini: millesimi, preventivo, rate, versamenti, spese, consuntivo, riscaldamento e acqua calda a contatore, fatture elettroniche acquisite da sole. Importa i dati dagli altri programmi. Versione in bozza per Windows, i dati restano sul tuo computer.">
+<link rel="canonical" href="https://chiaritu.it/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="LeanCondominio">
+<meta property="og:title" content="LeanCondominio – gestionale per l'amministrazione di condomini">
+<meta property="og:description" content="Millesimi, rate, versamenti, consuntivo, riscaldamento a contatore e fatture elettroniche acquisite da sole. Versione in bozza per Windows.">
+<meta property="og:url" content="https://chiaritu.it/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f5a96">
+<link rel="icon" href="casa.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stile.css">
+<style>
+  .avviso-bozza { background: var(--prim-chiaro); border-left: 6px solid var(--accento); border-radius: var(--raggio); padding: 1rem 1.3rem; }
+  .avviso-bozza h2 { margin-top: 0; }
+  .schermata { margin: 0; }
+  .schermata img { width: 100%; height: auto; border-radius: var(--raggio); box-shadow: var(--ombra); border: 1px solid var(--bordo); display: block; }
+  .schermata figcaption { color: var(--tenue); font-size: .9rem; margin-top: .5rem; text-align: center; }
+  .non-ancora { color: var(--tenue); }
+  .eroe .schermata-eroe { display: block; justify-self: center; width: 100%; max-width: 560px; text-decoration: none; }
+  .eroe .schermata-eroe img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 20px 40px rgba(0, 0, 0, .3); }
+  .eroe .schermata-eroe span { display: block; color: #e3edf8; font-size: .85rem; margin-top: .5rem; text-align: center; }
+  .eroe .beneficio { font-weight: 600; color: #fff; }
+  .visivamente-nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .galleria { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+  .galleria figure { margin: 0; }
+  .galleria a { display: block; }
+  .galleria img, .riscaldamento img { width: 100%; height: auto; display: block; border-radius: var(--raggio); border: 1px solid var(--bordo); box-shadow: var(--ombra); }
+  .galleria figcaption, .riscaldamento figcaption { color: var(--tenue); font-size: .9rem; margin-top: .5rem; }
+  .galleria figcaption strong { color: var(--testo); display: block; }
+  .riscaldamento .contenitore > div { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: center; }
+  .riscaldamento figure { margin: 0; }
+  .riscaldamento ul { padding-left: 1.2rem; }
+  .riscaldamento li { margin-bottom: .5rem; }
+  @media (max-width: 860px) { .riscaldamento .contenitore > div { grid-template-columns: 1fr; } }
+  .portale-riquadro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: center; margin-top: 2.5rem; }
+  .portale-riquadro ul { padding-left: 1.2rem; }
+  .portale-riquadro li { margin-bottom: .5rem; }
+  .portale-riquadro figure { margin: 0; max-width: 340px; justify-self: center; }
+  .portale-riquadro img { width: 100%; height: auto; display: block; border-radius: var(--raggio); border: 1px solid var(--bordo); box-shadow: var(--ombra); }
+  .portale-riquadro figcaption { color: var(--tenue); font-size: .9rem; margin-top: .5rem; }
+  @media (max-width: 860px) { .portale-riquadro { grid-template-columns: 1fr; } }
+  .adatto li strong { display: block; font-size: 1.1rem; margin-bottom: .3rem; }
+  .confronto th[scope="row"] { font-weight: 600; }
+  .confronto td:last-child { font-weight: 600; }
+  .confronto th, .confronto td { vertical-align: top; }
+  .tabella-scorre { overflow-x: auto; }
+  .confronto { min-width: 34rem; }
+  .invito { margin: 2.2rem auto 0; max-width: 46rem; text-align: center; padding: 1.6rem 1.4rem; border-radius: var(--raggio); background: var(--prim-chiaro); border: 1px solid var(--bordo); }
+  .invito p { margin: 0 0 1rem; font-size: 1.15rem; font-weight: 600; }
+  .invito .azioni { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+  .invito .pulsante.secondario { background: transparent; color: var(--prim); border-color: var(--prim); }
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header>
+  <div class="contenitore">
+    <a class="marchio" href="./">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f5a96"/><path d="M14 30 32 15l18 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 28v21h26V28" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M28 49V37h8v12" fill="#fff"/><rect x="22" y="31" width="6" height="5" fill="#fff"/><rect x="36" y="31" width="6" height="5" fill="#fff"/></svg>
+      LeanCondominio
+    </a>
+    <nav aria-label="Menu"><ul>
+      <li><a href="#cosa">Cosa fa</a></li>
+      <li><a href="#novita">Novità</a></li>
+      <li><a href="#importa">Porta i tuoi dati</a></li>
+      <li><a href="#funziona">Come funziona</a></li>
+      <li><a href="#prezzi">Prezzi</a></li>
+      <li><a href="#scarica">Scarica</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="contenuto">
+  <div class="eroe">
+    <div class="contenitore">
+      <div>
+        <span class="etichetta-demo">Versione in bozza 0.5.10</span>
+        <h1>Le fatture e le letture dei contatori <span>entrano da sole.</span></h1>
+        <p class="beneficio">Il gestionale per amministratori di condominio che evita di ricopiare i dati: riparti, rate e consuntivo sono pronti quando ti servono, senza fogli di calcolo.</p>
+        <p>LeanCondominio è il gestionale per chi amministra condomini: millesimi, preventivo, rate, versamenti, spese e consuntivo. Divide da solo riscaldamento e acqua calda secondo i contatori e <strong>importa i dati dal programma che usi oggi</strong>.</p>
+        <div class="azioni">
+          <a class="pulsante" href="registrati.html">Prova gratis 30 giorni</a>
+          <a class="pulsante secondario" href="#scarica">Scarica per Windows</a>
+          <a class="pulsante secondario" href="#tempo">Dove risparmi tempo</a>
+          <a class="pulsante secondario" href="#riscaldamento">Riscaldamento UNI 10200</a>
+        </div>
+      </div>
+      <a class="schermata-eroe" href="schermata.png">
+        <img src="schermata.png" alt="La pagina Situazione di un condominio: cassa, versamenti, rate non pagate e spese da pagare" width="1280" height="800">
+        <span>La situazione di un condominio di esempio: cassa, versamenti, rate non pagate e spese da pagare.</span>
+      </a>
+    </div>
+  </div>
+
+  <section aria-labelledby="t-galleria">
+    <div class="contenitore">
+      <h2 id="t-galleria" class="visivamente-nascosto">Il programma</h2>
+      <ul class="galleria">
+        <li><figure><a href="schermata-rate.png"><img src="schermata-rate.png" alt="La pagina Rate: quattro rate trimestrali con scadenza, percentuale, totale da incassare e avvisi di pagamento" width="1280" height="800" loading="lazy"></a>
+          <figcaption><strong>Rate e avvisi di pagamento</strong>Il piano rate con i totali da incassare e gli avvisi pronti con IBAN e causale.</figcaption></figure></li>
+        <li><figure><a href="schermata-consuntivo.png"><img src="schermata-consuntivo.png" alt="La pagina Consuntivo: previsto, speso, cassa a fine esercizio e spese per voce confrontate con il preventivo" width="1280" height="800" loading="lazy"></a>
+          <figcaption><strong>Consuntivo</strong>Previsto, speso e cassa, voce per voce, con i conguagli di ogni unità.</figcaption></figure></li>
+        <li><figure><a href="schermata-contabilita.png"><img src="schermata-contabilita.png" alt="La pagina Contabilità: conto corrente, cassa contanti e fondo di riserva con saldo iniziale, entrate, uscite e saldo finale" width="1280" height="800" loading="lazy"></a>
+          <figcaption><strong>Contabilità</strong>Banca, cassa e fondi con i saldi, il libro giornale, i mastrini e il bilancio.</figcaption></figure></li>
+        <li><figure><a href="schermata-riscaldamento.png"><img src="schermata-riscaldamento.png" alt="Il riparto del riscaldamento centralizzato: spesa, quota fissa per millesimi, quota a consumo e totale per unità" width="1024" height="560" loading="lazy"></a>
+          <figcaption><strong>Riscaldamento a consumo</strong>Quota fissa e quota a consumo per ogni unità, dalle letture dei ripartitori.</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-per">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-per">Perfetto per</h2>
+        <p class="sotto">Chi amministra condomini e passa troppo tempo a ricopiare fatture, letture e versamenti.</p>
+      </div>
+      <ul class="schede adatto">
+        <li><strong>Studi con da 5 a 50 condomini</strong>Un solo programma per tutti i condomini dello studio, con le persone abilitate e i loro compiti: titolare, amministrazione, collaborazione.</li>
+        <li><strong>Chi inizia la professione</strong>Da 10 € al mese per il primo condominio: millesimi, rate e consuntivo già calcolati, senza costruirsi i fogli di calcolo.</li>
+        <li><strong>Condomini con riscaldamento centralizzato</strong>Ripartitori e contatori dell'acqua calda letti dal file della ditta, riparto con quota fissa e quota a consumo secondo la UNI 10200.</li>
+        <li><strong>Chi riceve tante fatture dai fornitori</strong>Pulizie, energia, acqua, manutenzioni: le fatture elettroniche si abbinano da sole al condominio con la voce di spesa già proposta.</li>
+        <li><strong>Chi vuole cambiare gestionale</strong>Anagrafiche, millesimi e spese da Excel, o l'intero condominio dal passaggio di consegne Zucchetti, con i totali controllati prima di salvare.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-bozza">
+    <div class="contenitore">
+      <div class="avviso-bozza" role="note">
+        <h2 id="t-bozza">È una versione in bozza</h2>
+        <p>Serve per provarla e dire cosa manca. Le funzioni principali ci sono e i conti sono controllati da test automatici, ma prima di usarla per un condominio vero confronta i risultati con quelli che usi oggi e tieni le copie di sicurezza. Si aggiorna da solo: le nuove versioni arrivano firmate e si installano quando non usi il programma.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="novita" aria-labelledby="t-novita">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-novita">Le novità in lavorazione</h2>
+        <p class="sotto">Arrivano con la prossima versione in bozza, insieme alle altre funzioni, da provare con calma.</p>
+      </div>
+      <ul class="galleria">
+        <li><figure><a href="schermata-condomini.png"><img src="schermata-condomini.png" alt="Il cruscotto dei condomini: cassa, rate scadute non pagate, spese da pagare e stato di ogni condominio" width="1280" height="720" loading="lazy"></a>
+          <figcaption><strong>Tutti i condomini a colpo d'occhio</strong>Cassa, rate scadute non pagate, spese da pagare e quanto del preventivo è già speso, con in cima i condomini che richiedono attenzione.</figcaption></figure></li>
+        <li><figure><a href="schermata-chiusura-prova.png"><img src="schermata-chiusura-prova.png" alt="La chiusura di prova: opzioni per il preventivo dell'esercizio nuovo, cassa all'inizio, nuovo preventivo e conguagli" width="1280" height="1040" loading="lazy"></a>
+          <figcaption><strong>Chiusura di prova</strong>Prima di chiudere l'esercizio guardi come sarebbe l'anno dopo: cassa, conguagli, preventivo e rata di ogni unità. I dati non cambiano e la puoi rifare quante volte vuoi.</figcaption></figure></li>
+      </ul>
+      <ul class="schede" style="margin-top:1.6rem">
+        <li><strong>Anno contabile non solare</strong>L'esercizio può iniziare il primo di qualsiasi mese, per esempio da ottobre a settembre. Chiusura, preventivo e date delle rate seguono il periodo scelto, anche nell'esercizio di raccordo quando lo cambi.</li>
+      </ul>
+      <div class="portale-riquadro">
+        <div>
+          <h3>Portale per i condòmini</h3>
+          <p>Ogni condòmino potrà vedere dal telefono la situazione della sua unità: quanto deve pagare adesso, le rate con lo stato di ognuna, IBAN e causale per il bonifico, i contatti dello studio.</p>
+          <ul>
+            <li><strong>Cifrato dal computer dello studio</strong>: il programma manda online solo dati cifrati; la chiave è nell'invito del condòmino e il nostro server non la riceve mai, quindi non può leggerli.</li>
+            <li><strong>Sempre disponibile</strong>: dopo ogni modifica la situazione si aggiorna da sola; se il computer dello studio è spento, il condòmino vede l'ultima situazione pubblicata, con la sua data.</li>
+            <li><strong>Accesso con Google o Microsoft</strong>, senza un'altra password da ricordare; l'invito parte dall'email dello studio.</li>
+            <li><strong>Si accende per condominio</strong>, dopo la delibera dell'assemblea, e si spegne quando vuoi: i dati spariscono anche dal server.</li>
+          </ul>
+          <p class="nota">Nel programma ci sono già l'attivazione, gli inviti e l'anteprima di quello che vede il condòmino. La pagina dei condòmini su questo sito è ancora in preparazione.</p>
+        </div>
+        <figure>
+          <a href="schermata-portale.png"><img src="schermata-portale.png" alt="L'anteprima del portale come la vede un condòmino: da pagare adesso, quota, versato e rate con lo stato" width="480" height="860" loading="lazy"></a>
+          <figcaption>L'anteprima di un'unità di esempio, come la vedrà il condòmino dal telefono.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="cosa" aria-labelledby="t-cosa">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-cosa">Tutto l'anno dell'amministratore</h2>
+        <p class="sotto">Dal preventivo alla chiusura dell'esercizio, con parole semplici e i conti che tornano al centesimo.</p>
+      </div>
+      <ul class="schede">
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+          <strong>Condomini, palazzine e unità</strong>Più condomini e più palazzine per condominio, box e cantine come pertinenze, proprietario e inquilino con la ripartizione scritta nel contratto, dati catastali, registro dell'anagrafe condominiale.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg></span>
+          <strong>Millesimi e piano dei conti</strong>Tabelle a millesimi, per palazzina, in parti uguali o a consumo; conti e voci con la tabella ereditata, giroconti fra voci e quadratura del riparto.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <strong>Rate e versamenti</strong>Piano rate, avvisi di pagamento con IBAN e causale, versamenti con «annulla», chi è in ritardo e di quanto.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>
+          <strong>Riscaldamento e acqua calda</strong>Contatori e ripartitori per unità: quota fissa per millesimi (UNI 10200) e resto a consumo, oppure tabelle senza millesimi e spese addebitate alla singola unità.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+          <strong>Letture in massa</strong>Il file Excel o CSV della ditta di contabilizzazione si carica così com'è: colonne riconosciute, contatori nuovi creati, anteprima prima di salvare.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
+          <strong>Fatture che arrivano da sole</strong>Le fatture elettroniche dei fornitori (XML e p7m) si abbinano al condominio dal codice fiscale, con la voce di spesa già proposta.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
+          <strong>Consuntivo e stampe</strong>Conguagli per unità, chiusura dell'esercizio con i saldi portati all'anno dopo, preventivo nuovo ribaltato dall'anno prima, chiusura dei fondi, riparti ed estratti conto in PDF.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <strong>Fornitori e ritenute</strong>Situazione e partitario dei fornitori per esercizio; la ritenuta d'acconto si trattiene quando paghi, con le scadenze dell'F24 e il versamento registrato.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
+          <strong>Contabilità e bilancio</strong>Banca, cassa contanti, fondo di riserva e fondi per i lavori; movimenti vari e giroconti; libro giornale, mastrini e bilancio con la situazione finanziaria. L'estratto conto della banca (Excel, CSV o CBI) si importa con un controllo riga per riga.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg></span>
+          <strong>Dati dagli altri programmi</strong>Anagrafiche, unità, millesimi, piano dei conti e spese da Excel, oppure l'intero condominio dal passaggio di consegne di un altro gestionale.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <strong>Facile per tutti</strong>«Cosa c'è da fare» come prima pagina, testo grande, alto contrasto, tema scuro. Si usa anche solo con la tastiera.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="tempo" aria-labelledby="t-tempo">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-tempo">Dove risparmi tempo</h2>
+        <p class="sotto">I lavori che di solito si fanno a mano, ogni mese e a fine anno.</p>
+      </div>
+      <div class="tabella-scorre">
+      <table class="confronto">
+        <thead><tr><th scope="col">Lavoro</th><th scope="col">Di solito</th><th scope="col">Con LeanCondominio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fatture dei fornitori</th><td>Si ricopiano importo, fornitore e condominio</td><td>Il file XML o p7m si abbina da solo al condominio, con la voce di spesa già proposta</td></tr>
+          <tr><th scope="row">Letture dei contatori</th><td>Si ribattono dal file della ditta di contabilizzazione</td><td>Il file Excel o CSV si carica così com'è, anche con contatori nuovi</td></tr>
+          <tr><th scope="row">Riscaldamento e acqua calda</th><td>Un foglio di calcolo a parte per ogni condominio</td><td>Quota fissa e consumo divisi da soli (UNI 10200)</td></tr>
+          <tr><th scope="row">Rate e ritardi</th><td>Si confrontano a mano versamenti e scadenze</td><td>Chi è in ritardo e di quanto, avvisi con IBAN e causale</td></tr>
+          <tr><th scope="row">Consuntivo e chiusura</th><td>Conguagli calcolati e riportati all'anno dopo a mano</td><td>Conguagli per unità e saldi portati da soli al nuovo esercizio</td></tr>
+          <tr><th scope="row">Cambio di programma</th><td>Si reinseriscono anagrafiche, millesimi e saldi</td><td>Importazione da Excel o dal passaggio di consegne Zucchetti</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="invito">
+        <p>Pronto a provarlo? 30 giorni gratis con tutti i tuoi condomini, senza carta di credito.</p>
+        <div class="azioni"><a class="pulsante" href="registrati.html">Prova gratis per 30 giorni</a> <a class="pulsante secondario" href="#scarica">Scarica LeanCondominio</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="riscaldamento" class="riscaldamento" aria-labelledby="t-riscaldamento">
+    <div class="contenitore">
+      <div>
+        <div>
+          <h2 id="t-riscaldamento">Riscaldamento e acqua calda secondo la UNI 10200</h2>
+          <p class="sotto">Il riparto più delicato dell'anno, fatto dal programma con le letture vere.</p>
+          <ul>
+            <li><strong>Quota fissa e quota a consumo</strong>: la parte dei consumi involontari si divide con la tabella millesimale e la percentuale indicate dal tecnico nel progetto di ripartizione; il resto in base alle letture.</li>
+            <li><strong>Ripartitori e contatori di calore</strong> per il riscaldamento, contatori in m³ per l'acqua calda, ognuno con la sua unità di misura.</li>
+            <li><strong>Letture dal file della ditta</strong>: l'Excel o il CSV della ditta di contabilizzazione si carica così com'è, con anteprima prima di salvare.</li>
+            <li><strong>Nessun foglio a parte</strong>: le stesse quote entrano nel preventivo, nel consuntivo e nelle stampe per ogni unità.</li>
+          </ul>
+        </div>
+        <figure>
+          <a href="schermata-riscaldamento.png"><img src="schermata-riscaldamento.png" alt="Il riparto del riscaldamento centralizzato: spesa, quota fissa per millesimi, quota a consumo e totale per unità" width="1024" height="560" loading="lazy"></a>
+          <figcaption>Riscaldamento centralizzato di un condominio di esempio: quota fissa del 30% per millesimi, il resto a consumo.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="importa" aria-labelledby="t-importa">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-importa">Porta con te i dati che hai già</h2>
+        <p class="sotto">Non serve ricominciare da zero: LeanCondominio importa i dati dal programma che usi oggi, ti mostra prima cosa succederà e controlla che i totali tornino.</p>
+      </div>
+      <ul class="schede">
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 10h16M10 4v16"/></svg></span>
+          <strong>Da Excel e da qualsiasi programma</strong>Persone, fornitori, unità con proprietari e inquilini, tabelle millesimali, piano dei conti e spese: dal file Excel o CSV che esporta il tuo programma, oppure dalle righe copiate da un foglio. Le colonne si riconoscono dall'intestazione e per ogni tipo c'è un modello da scaricare. Anche un condominio intero, con esercizio, rate, saldi e versamenti, in un solo zip di file CSV.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+          <strong>Passaggio di consegne da Zucchetti</strong>Dallo zip «passaggio consegne» del gestionale condominiale Zucchetti nasce il condominio completo: anagrafiche, palazzine, unità con le pertinenze, millesimi, piano dei conti con i capitoli, esercizio con rate e saldi, versamenti e spese, riscaldamento a consumo compreso.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+          <strong>Prima controlli, poi salvi</strong>Un'anteprima riga per riga con il motivo di ogni scarto e il confronto dei totali con i dati di partenza. Niente doppioni se importi due volte, e le celle vuote non cancellano niente. Tabelle, conti e voci che non trovo non li creo da solo: scegli tu cosa fare.</li>
+        <li><span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span>
+          <strong>Letture dei contatori</strong>Il file della ditta di contabilizzazione, in Excel o CSV, si carica così com'è: matricole riconosciute e contatori nuovi creati da soli.</li>
+      </ul>
+      <p class="nota sotto">Usi un altro gestionale e vuoi portare i dati? Esporta anagrafiche, millesimi e spese in Excel, o tutto il condominio nei file CSV dei modelli: li carichi da «Importa». Zucchetti è un marchio dei rispettivi titolari: LeanCondominio legge il file di passaggio di consegne che il loro programma produce, ma non è collegato a Zucchetti.</p>
+    </div>
+  </section>
+
+  <section id="funziona" aria-labelledby="t-funziona">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-funziona">Come funziona</h2>
+        <p class="sotto">Si installa in un minuto e si prova subito con un condominio di esempio, anche senza registrarsi.</p>
+      </div>
+      <ol class="passi">
+        <li><strong>Installa e apri</strong>LeanCondominio lavora sul tuo computer e si usa dal browser. Scegli «Prova con dati di esempio» per guardarlo senza paura di sbagliare, oppure registra lo studio per i 30 giorni di prova con i tuoi condomini.</li>
+        <li><strong>Inserisci il condominio</strong>Unità, proprietari, millesimi e preventivo. Le rate di ogni appartamento le calcola lui.</li>
+        <li><strong>Lascia arrivare il resto</strong>Versamenti, fatture dei fornitori e letture dei contatori: a fine anno il consuntivo è già pronto.</li>
+      </ol>
+      <div class="invito">
+        <p>Pronto a provarlo? 30 giorni gratis con tutti i tuoi condomini, senza carta di credito.</p>
+        <div class="azioni"><a class="pulsante" href="registrati.html">Prova gratis per 30 giorni</a> <a class="pulsante secondario" href="#scarica">Scarica LeanCondominio</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prezzi" class="prezzi" aria-labelledby="t-prezzi">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-prezzi">Prezzi</h2>
+        <p class="sotto">Una licenza per tutto lo studio, in base a quanti condomini amministri. I primi 30 giorni sono gratis, con tutti i condomini che vuoi.</p>
+      </div>
+      <ul class="schede listino">
+        <li><strong>1 condominio</strong><span class="prezzo">10 € <small>al mese</small></span><span class="sotto">oppure 110 € all'anno, con lo sconto del 10%</span></li>
+        <li><strong>Fino a 5 condomini</strong><span class="prezzo">35 € <small>al mese</small></span><span class="sotto">oppure 380 € all'anno, con lo sconto del 10%</span></li>
+        <li><strong>Fino a 10 condomini</strong><span class="prezzo">60 € <small>al mese</small></span><span class="sotto">oppure 650 € all'anno, con lo sconto del 10%</span></li>
+        <li class="evidenza"><strong>Più di 10 condomini</strong><span class="prezzo">90 € <small>al mese</small></span><span class="sotto">oppure 970 € all'anno, con lo sconto del 10%</span></li>
+      </ul>
+      <p class="nota sotto">Prezzi IVA esclusa. Pagando una volta all'anno risparmi il 10%. Paghi online con carta o addebito sul conto; puoi disdire quando vuoi e la licenza resta valida fino alla fine del periodo pagato. Tutte le persone dello studio possono usarlo, a turno, sul computer dove stanno i dati.</p>
+      <div class="invito">
+        <p>Pronto a provarlo? 30 giorni gratis con tutti i tuoi condomini, senza carta di credito.</p>
+        <div class="azioni"><a class="pulsante" href="registrati.html">Prova gratis per 30 giorni</a> <a class="pulsante secondario" href="#scarica">Scarica LeanCondominio</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-dati">
+    <div class="contenitore">
+      <div class="riservatezza">
+        <span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <div>
+          <h2 id="t-dati">I dati restano sul tuo computer</h2>
+          <p>Condòmini, conti e documenti sono salvati <strong>solo sul computer dove installi il programma</strong>, nella cartella <code>%APPDATA%\LeanCondominio</code>. I dati dei condomini non vengono mandati su Internet: al nostro server arrivano solo l'account dello studio e la licenza (nome e partita IVA dello studio, email delle persone, scadenza).</p>
+          <p>Solo se accendi il portale per un condominio, il programma pubblica la situazione delle sue unità <strong>cifrata</strong>, con chiavi che restano allo studio e ai condòmini: sul server non si possono leggere.</p>
+          <p>Ogni giorno il programma salva una copia di sicurezza; copiala ogni tanto su una chiavetta o su OneDrive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="altro-prodotto" aria-labelledby="t-altro">
+    <div class="contenitore">
+      <div class="scheda-prodotto">
+        <svg class="logo-prodotto" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2f6b2a"/><path d="M21.8 48.1L20.9 46.7L20.7 45.9L20.6 45.3L20.5 44.7L20.5 44.2L20.5 43.7L20.6 43.2L20.6 42.7L20.7 42.3L20.8 41.9L20.9 41.5L21.1 41.1L21.2 40.7L21.4 40.3L21.5 39.9L21.7 39.6L21.8 39.2L22.0 38.9L22.2 38.6L22.4 38.2L22.6 37.9L22.8 37.6L23.0 37.3L23.2 37.0L23.4 36.7L23.6 36.4L23.9 36.1L24.1 35.8L24.3 35.5L26.6 42.4L25.8 33.8L26.0 33.5L26.3 33.3L26.5 33.0L26.8 32.8L27.1 32.5L27.3 32.2L27.6 32.0L27.9 31.7L28.1 31.5L28.4 31.2L28.7 31.0L29.0 30.8L29.2 30.5L29.5 30.3L29.8 30.0L30.1 29.8L30.4 29.6L30.7 29.3L30.9 29.1L31.2 28.9L31.5 28.6L33.5 34.9L33.3 27.3L33.6 27.0L33.9 26.8L34.2 26.6L34.5 26.4L34.7 26.1L35.0 25.9L35.3 25.7L35.6 25.5L35.9 25.2L36.2 25.0L36.5 24.8L36.8 24.6L37.1 24.4L37.4 24.1L37.7 23.9L38.0 23.7L38.3 23.5L38.6 23.2L38.9 23.0L39.2 22.8L39.6 27.9L41.0 21.5L41.3 21.3L41.6 21.0L41.9 20.8L42.2 20.6L42.5 20.4L42.8 20.1L43.1 19.9L43.4 19.7L43.7 19.5L44.0 19.2L44.3 19.0L44.6 18.8L44.9 18.6L45.2 18.3L45.5 18.1L45.8 17.9L46.1 17.7L46.4 17.4L46.6 17.2L46.9 17.0L47.2 16.8L47.5 16.5L47.8 16.3L48.1 16.1L48.4 15.8L48.7 15.6L49.0 15.4L49.3 15.2L49.6 14.9L49.9 14.7L50.2 14.5L50.5 14.3L50.5 14.3L50.4 14.7L50.3 15.2L50.2 15.6L50.1 16.0L50.0 16.4L49.9 16.8L49.8 17.3L49.7 17.7L49.6 18.1L49.5 18.5L49.4 18.9L49.3 19.3L49.1 19.7L49.0 20.1L48.9 20.5L48.8 20.9L48.6 21.3L48.5 21.7L48.4 22.1L48.3 22.5L48.1 22.9L48.0 23.2L47.9 23.6L47.7 24.0L47.6 24.4L47.4 24.8L47.3 25.2L47.2 25.5L47.0 25.9L46.9 26.3L46.7 26.7L46.6 27.0L46.4 27.4L46.3 27.8L46.1 28.1L46.0 28.5L45.8 28.9L45.6 29.2L45.5 29.6L45.3 29.9L45.2 30.3L45.0 30.6L40.0 33.3L44.0 32.7L43.8 33.1L43.6 33.4L43.4 33.7L43.2 34.1L43.0 34.4L42.8 34.7L42.6 35.1L42.5 35.4L42.3 35.7L42.1 36.0L41.9 36.4L41.6 36.7L41.4 37.0L41.2 37.3L41.0 37.6L40.8 37.9L40.6 38.2L40.4 38.5L40.2 38.8L39.9 39.1L39.7 39.4L39.5 39.7L39.2 40.0L39.0 40.3L38.8 40.6L32.0 41.6L37.3 42.2L37.0 42.5L36.8 42.7L36.5 43.0L36.2 43.2L36.0 43.5L35.7 43.7L35.4 44.0L35.1 44.2L34.8 44.4L34.5 44.7L34.3 44.9L34.0 45.1L33.7 45.3L33.3 45.5L33.0 45.8L32.7 46.0L32.4 46.2L32.1 46.4L31.8 46.5L31.4 46.7L31.1 46.9L30.7 47.1L30.4 47.3L30.0 47.4L29.7 47.6L29.3 47.7L28.9 47.9L28.5 48.0L28.1 48.1L27.7 48.3L27.3 48.4L26.9 48.5L26.5 48.6L26.0 48.6L25.6 48.7L25.1 48.8L24.6 48.8L24.1 48.8L23.5 48.7L22.9 48.6L21.8 48.1Z" fill="#fff"/><path d="M22.9 47.3L26.1 44.9L29.2 42.3L32.2 39.5L35.1 36.7L37.8 33.7L40.3 30.6L42.8 27.3L45.1 23.9L47.2 20.4L49.3 16.7" fill="none" stroke="#2f6b2a" stroke-width="1.0" stroke-linecap="round"/><path d="M12.8 53.6L14.0 53.0L15.1 52.3L16.1 51.7L17.2 51.1L18.3 50.4L19.3 49.7L20.4 49.1L21.4 48.4L22.4 47.7L23.4 46.9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <div>
+          <span class="etichetta-altro">Della stessa linea</span>
+          <h2 id="t-altro">LeanSolo</h2>
+          <p>Per negozi e attività con un magazzino: legge le fatture elettroniche dei fornitori e carica da sola i nuovi arrivi, con prima nota, stampe e cassa. Per Windows e Mac, prova gratuita di 30 giorni.</p>
+        </div>
+        <a class="pulsante" href="https://pazzoblu.github.io/leansolo/">Scopri LeanSolo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="scarica" class="download" aria-labelledby="t-scarica">
+    <div class="contenitore">
+      <div class="intestazione-sezione">
+        <h2 id="t-scarica">Scarica LeanCondominio</h2>
+        <p class="sotto"><span class="versione">0.5.10 bozza</span> · 7 dicembre 2026 · gratuita per la prova · si aggiorna da sola</p>
+      </div>
+      <ul class="schede">
+        <li>
+          <span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg></span>
+          <strong>Windows 10 e 11</strong>
+          <span class="sotto">Programma di installazione · 6,8 MB · si aggiorna da solo</span>
+          <a class="pulsante" href="https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.10-bozza/LeanCondominio-Setup-0.5.10-bozza.exe">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Scarica per Windows
+          </a>
+          <p class="alternativa"><a href="https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.10-bozza/LeanCondominio-0.5.10-bozza-windows.zip">Oppure la versione senza installazione (zip)</a> · 6,6 MB</p>
+          <details><summary>Come si installa</summary>
+            <p>Apri il file scaricato. Il programma non è ancora firmato, quindi Windows può mostrare «Windows ha protetto il PC»: premi <em>Ulteriori informazioni</em> e poi <em>Esegui comunque</em>. L'installazione non chiede la password di amministratore. Alla fine LeanCondominio si apre nel browser.</p>
+            <p>Con lo zip: estrai <code>LeanCondominio.exe</code> in una cartella e aprilo con un doppio clic.</p>
+            <p>Se l'antivirus lo blocca come «programma nuovo» o «ransomware», è perché il programma non è ancora firmato e si aggiorna da solo: scegli di consentirlo, oppure chiedi a chi gestisce l'antivirus di autorizzarlo.</p>
+            <p>Hai la 0.2.0, la 0.3.0, la 0.4 o una 0.5 precedente? Si aggiorna da sola alla 0.5.10; dalla 0.3.0 o prima, dopo l'aggiornamento ti chiede di <a href="registrati.html">registrare lo studio</a> ed entrare, e ritrovi tutti i tuoi dati. Hai la 0.1.0? Installa questa sopra: i dati restano, e da qui in poi gli aggiornamenti arrivano da soli.</p>
+          </details>
+        </li>
+        <li>
+          <span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <strong>Mac</strong>
+          <span class="sotto non-ancora">Non ancora disponibile per la bozza</span>
+          <p class="alternativa">Arriverà con la prima versione completa, come per LeanSolo.</p>
+        </li>
+      </ul>
+      <details class="nota">
+        <summary>Controllo dei file (SHA-256)</summary>
+        <p>Per verificare che il file scaricato sia integro, confronta la sua impronta con queste:</p>
+        <ul>
+          <li><code>LeanCondominio-Setup-0.5.10-bozza.exe</code>: <code class="impronta">c5b05a0200fed9ac9b44e35c39b12e1340facd960f717cc8861e53665b57e572</code></li>
+          <li><code>LeanCondominio-0.5.10-bozza-windows.zip</code>: <code class="impronta">75699dec8647cc2c56994b75a7124b92852b166961096e74864c956d912f148f</code></li>
+        </ul>
+      </details>
+      <p class="nota sotto">Disinstallando LeanCondominio i tuoi dati restano sul computer: reinstallandolo ritrovi tutto.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="contenitore">
+    <span>© 2026 LeanCondominio · versione in bozza</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="termini.html">Termini di servizio</a> · <a href="cancellazione.html">Cancellazione dei dati</a> · Della stessa linea: <a href="https://pazzoblu.github.io/leansolo/">LeanSolo</a>, il magazzino dalle fatture elettroniche</span>
+  </div>
+</footer>
+<script src="consenso.js" defer></script>
+</body>
+</html>
