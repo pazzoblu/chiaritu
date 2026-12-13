@@ -267,3 +267,15 @@ footer a { color: var(--tenue); }
 .scheda-prodotto p { margin: 0; color: var(--tenue); }
 .etichetta-altro { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--tenue); }
 @media (max-width: 760px) { .scheda-prodotto { grid-template-columns: 1fr; } }
+
+/* Cinque motivi sotto l'apertura */
+.motivi-sezione { padding-top: 1.6rem; padding-bottom: 0; }
+.motivi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+.motivi a { display: block; height: 100%; padding: .9rem 1rem; background: var(--sup); border: 1px solid var(--bordo); border-top: 4px solid var(--prim); border-radius: 12px; color: var(--tenue); text-decoration: none; font-size: .92rem; line-height: 1.4; box-shadow: var(--ombra); }
+.motivi a:hover { border-color: var(--prim); }
+.motivi strong { display: block; color: var(--testo); font-size: 1.02rem; margin-bottom: .25rem; }
+@media (max-width: 980px) { .motivi { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .motivi { grid-template-columns: 1fr; } }
+.prova-affidabile { margin: 1.6rem 0 0; padding: 1rem 1.2rem; background: var(--prim-chiaro); border-radius: 12px; }
+.prova-affidabile h3 { margin: 0 0 .4rem; }
+.prova-affidabile p { margin: 0; }
