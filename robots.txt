@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://condominio.chiaritu.it/sitemap.xml
