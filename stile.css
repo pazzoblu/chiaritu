@@ -144,6 +144,7 @@ section { padding: 4rem 0 0; }
 .download .pulsante { margin: .8rem 0 .4rem; }
 .download .sotto { font-size: .9rem; }
 .download .alternativa { font-size: .9rem; margin: 0 0 .4rem; }
+.download .avviso-mac { font-size: .9rem; margin: .6rem 0 0; padding: .5rem .7rem; border-left: 4px solid #b26a00; background: #fff4e0; color: #4a2c00; border-radius: 6px; }
 .versione { display: inline-block; padding: .2rem .7rem; border-radius: 999px; background: var(--prim-chiaro); color: var(--prim); font-weight: 700; font-size: .9rem; }
 details { margin: .7rem 0 0; width: 100%; }
 summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
