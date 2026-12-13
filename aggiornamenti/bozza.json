@@ -1,8 +1,13 @@
 {
   "versione": "0.5.11-bozza",
-  "data": "2026-12-12",
-  "note": "Cruscotto dei condomini, anno contabile non solare e chiusura di prova, prima fase del portale per i condòmini.",
+  "data": "2026-12-13",
+  "note": "Cruscotto dei condomini, anno contabile non solare e chiusura di prova, prima fase del portale per i condòmini. Ora anche per Mac.",
   "file": {
+    "darwin": {
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.11-bozza/LeanCondominio-0.5.11-bozza-mac.zip",
+      "sha256": "a39ff6eff2c7e4070ad1d410147e5779f705e9f38c29d6adac8a097d843c7884",
+      "dimensione": 14367039
+    },
     "windows-amd64": {
       "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.11-bozza/LeanCondominio-Setup-0.5.11-bozza.exe",
       "sha256": "099723f19bbc558f749e12812b3f321723751da256bec24b112e7c92c6af734c",
