@@ -279,3 +279,17 @@ footer a { color: var(--tenue); }
 .prova-affidabile { margin: 1.6rem 0 0; padding: 1rem 1.2rem; background: var(--prim-chiaro); border-radius: 12px; }
 .prova-affidabile h3 { margin: 0 0 .4rem; }
 .prova-affidabile p { margin: 0; }
+
+/* Schermate grandi */
+.vetrina-riga { margin: 0 0 2.4rem; display: grid; grid-template-columns: 1.7fr 1fr; gap: 2rem; align-items: center; }
+.vetrina-riga:nth-of-type(even) { grid-template-columns: 1fr 1.7fr; }
+.vetrina-riga:nth-of-type(even) a { order: 2; }
+.vetrina-riga a { display: block; }
+.vetrina-riga img { width: 100%; height: auto; display: block; border-radius: var(--raggio); border: 1px solid var(--bordo); box-shadow: var(--ombra); }
+.vetrina-riga figcaption { color: var(--tenue); font-size: 1.05rem; }
+.vetrina-riga figcaption strong { display: block; color: var(--testo); font-size: 1.35rem; margin-bottom: .4rem; }
+.vetrina-altre { margin-top: .4rem; }
+@media (max-width: 820px) {
+  .vetrina-riga, .vetrina-riga:nth-of-type(even) { grid-template-columns: 1fr; gap: .8rem; }
+  .vetrina-riga:nth-of-type(even) a { order: 0; }
+}

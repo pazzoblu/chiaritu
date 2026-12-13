@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeanCondominio – gestionale per l'amministrazione di condomini (versione in bozza)</title>
-<meta name="description" content="Programma per amministrare condomini: millesimi, preventivo, rate, versamenti, spese, consuntivo, riscaldamento e acqua calda a contatore, fatture elettroniche acquisite da sole. Importa i dati dagli altri programmi. Versione in bozza per Windows e Mac, i dati restano sul tuo computer.">
+<title>LeanCondominio – gestionale per l'amministrazione di condomini (accesso anticipato)</title>
+<meta name="description" content="Programma per amministrare condomini: millesimi, preventivo, rate, versamenti, spese, consuntivo, riscaldamento e acqua calda a contatore, fatture elettroniche acquisite da sole. Importa i dati dagli altri programmi. In accesso anticipato per Windows e Mac, i dati restano sul tuo computer.">
 <link rel="canonical" href="https://condominio.chiaritu.it/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="LeanCondominio">
 <meta property="og:title" content="LeanCondominio – gestionale per l'amministrazione di condomini">
-<meta property="og:description" content="Il gestionale per condomini che elimina la ricopiatura: fatture elettroniche, letture dei contatori ed estratti conto entrano da soli. Millesimi, rate, consuntivo e riscaldamento UNI 10200. Versione in bozza per Windows e Mac.">
+<meta property="og:description" content="Il gestionale per condomini che elimina la ricopiatura: fatture elettroniche, letture dei contatori ed estratti conto entrano da soli. Millesimi, rate, consuntivo e riscaldamento UNI 10200. In accesso anticipato per Windows e Mac.">
 <meta property="og:url" content="https://condominio.chiaritu.it/">
 <meta name="theme-color" content="#1f5a96">
 <link rel="icon" href="casa.svg" type="image/svg+xml">
@@ -80,14 +80,14 @@
   <div class="eroe">
     <div class="contenitore">
       <div>
-        <span class="etichetta-demo">Versione in bozza 0.5.11</span>
+        <span class="etichetta-demo">Accesso anticipato · 0.5.11</span>
         <h1>Fatture, letture e versamenti: <span>niente più da ricopiare.</span></h1>
         <p class="beneficio">Le fatture elettroniche, il file delle letture e l'estratto conto della banca entrano così come arrivano. Tu controlli e confermi: riparti, rate e consuntivo sono pronti quando ti servono, senza fogli di calcolo.</p>
         <p>LeanCondominio è il gestionale per chi amministra condomini: millesimi, preventivo, rate, versamenti, spese e consuntivo. Divide da solo riscaldamento e acqua calda secondo i contatori e <strong>importa i dati dal programma che usi oggi</strong>.</p>
         <div class="azioni">
           <a class="pulsante" href="registrati.html">Prova gratis 30 giorni</a>
           <a class="pulsante secondario" href="#scarica">Scarica per Windows o Mac</a>
-          <a class="pulsante secondario" href="#tempo">Dove risparmi tempo</a>
+          <a class="pulsante secondario" href="#tempo">Il confronto con Excel</a>
           <a class="pulsante secondario" href="#riscaldamento">Riscaldamento UNI 10200</a>
         </div>
       </div>
@@ -111,18 +111,33 @@
     </div>
   </section>
 
-  <section aria-labelledby="t-galleria">
+  <section class="vetrina" aria-labelledby="t-vetrina">
     <div class="contenitore">
-      <h2 id="t-galleria" class="visivamente-nascosto">Il programma</h2>
-      <ul class="galleria">
-        <li><figure><a href="schermata-rate.png"><img src="schermata-rate.png" alt="La pagina Rate: quattro rate trimestrali con scadenza, percentuale, totale da incassare e avvisi di pagamento" width="1280" height="800" loading="lazy"></a>
-          <figcaption><strong>Rate e avvisi di pagamento</strong>Il piano rate con i totali da incassare e gli avvisi pronti con IBAN e causale.</figcaption></figure></li>
-        <li><figure><a href="schermata-consuntivo.png"><img src="schermata-consuntivo.png" alt="La pagina Consuntivo: previsto, speso, cassa a fine esercizio e spese per voce confrontate con il preventivo" width="1280" height="800" loading="lazy"></a>
-          <figcaption><strong>Consuntivo</strong>Previsto, speso e cassa, voce per voce, con i conguagli di ogni unità.</figcaption></figure></li>
+      <div class="intestazione-sezione">
+        <h2 id="t-vetrina">Guarda il programma</h2>
+        <p class="sotto">Schermate vere, con il condominio di esempio che trovi anche tu nella prova.</p>
+      </div>
+      <figure class="vetrina-riga">
+        <a href="schermata-condomini.png"><img src="schermata-condomini.png" alt="Il cruscotto dei condomini: cassa, rate scadute non pagate, spese da pagare e stato di ogni condominio" width="1280" height="720" loading="lazy"></a>
+        <figcaption><strong>Tutti i condomini a colpo d'occhio</strong>Cassa, rate non pagate e spese da pagare di ogni condominio. In cima quelli che richiedono attenzione.</figcaption>
+      </figure>
+      <figure class="vetrina-riga">
+        <a href="schermata-fatture.png"><img src="schermata-fatture.png" alt="Documenti arrivati: una fattura elettronica del fornitore del gas abbinata al condominio con la voce di spesa già proposta" width="1280" height="800" loading="lazy"></a>
+        <figcaption><strong>La fattura arriva già compilata</strong>Fornitore, importo e condominio letti dal file XML. La voce di spesa è proposta dalle fatture precedenti: tu premi «Registra».</figcaption>
+      </figure>
+      <figure class="vetrina-riga">
+        <a href="schermata-consuntivo.png"><img src="schermata-consuntivo.png" alt="La pagina Consuntivo: previsto, speso, cassa a fine esercizio e spese per voce confrontate con il preventivo" width="1280" height="800" loading="lazy"></a>
+        <figcaption><strong>Il consuntivo è già pronto</strong>Previsto, speso e cassa voce per voce, con i conguagli di ogni unità.</figcaption>
+      </figure>
+      <figure class="vetrina-riga">
+        <a href="schermata-rate.png"><img src="schermata-rate.png" alt="La pagina Rate: quattro rate trimestrali con scadenza, percentuale, totale da incassare e avvisi di pagamento" width="1280" height="800" loading="lazy"></a>
+        <figcaption><strong>Rate e morosi aggiornati</strong>Il piano rate con quanto manca da incassare e gli avvisi pronti con IBAN e causale.</figcaption>
+      </figure>
+      <ul class="galleria vetrina-altre">
         <li><figure><a href="schermata-contabilita.png"><img src="schermata-contabilita.png" alt="La pagina Contabilità: conto corrente, cassa contanti e fondo di riserva con saldo iniziale, entrate, uscite e saldo finale" width="1280" height="800" loading="lazy"></a>
-          <figcaption><strong>Contabilità</strong>Banca, cassa e fondi con i saldi, il libro giornale, i mastrini e il bilancio.</figcaption></figure></li>
-        <li><figure><a href="schermata-riscaldamento.png"><img src="schermata-riscaldamento.png" alt="Il riparto del riscaldamento centralizzato: spesa, quota fissa per millesimi, quota a consumo e totale per unità" width="1024" height="560" loading="lazy"></a>
-          <figcaption><strong>Riscaldamento a consumo</strong>Quota fissa e quota a consumo per ogni unità, dalle letture dei ripartitori.</figcaption></figure></li>
+          <figcaption><strong>Contabilità</strong>Banca, cassa e fondi, libro giornale, mastrini e bilancio.</figcaption></figure></li>
+        <li><figure><a href="schermata-chiusura-prova.png"><img src="schermata-chiusura-prova.png" alt="La chiusura di prova: opzioni per il preventivo dell'esercizio nuovo, cassa all'inizio, nuovo preventivo e conguagli" width="1280" height="1040" loading="lazy"></a>
+          <figcaption><strong>Chiusura di prova</strong>Come sarebbe l'anno dopo, prima di chiudere davvero.</figcaption></figure></li>
       </ul>
     </div>
   </section>
@@ -146,7 +161,7 @@
   <section aria-labelledby="t-bozza">
     <div class="contenitore">
       <div class="avviso-bozza" role="note">
-        <h2 id="t-bozza">È una versione in bozza</h2>
+        <h2 id="t-bozza">Accesso anticipato: cosa significa</h2>
         <p>Serve per provarla e dire cosa manca. Le funzioni principali ci sono e i conti sono controllati da test automatici, ma prima di usarla per un condominio vero confronta i risultati con quelli che usi oggi e tieni le copie di sicurezza. Si aggiorna da solo: le nuove versioni arrivano firmate e si installano quando non usi il programma.</p>
       </div>
     </div>
@@ -155,18 +170,14 @@
   <section id="novita" aria-labelledby="t-novita">
     <div class="contenitore">
       <div class="intestazione-sezione">
-        <h2 id="t-novita">Le novità in lavorazione</h2>
-        <p class="sotto">Arrivano con la prossima versione in bozza, insieme alle altre funzioni, da provare con calma.</p>
+        <h2 id="t-novita">Novità</h2>
+        <p class="sotto">Quello che c'è nella 0.5.11 e quello che arriva con la prossima versione.</p>
       </div>
-      <ul class="galleria">
-        <li><figure><a href="schermata-condomini.png"><img src="schermata-condomini.png" alt="Il cruscotto dei condomini: cassa, rate scadute non pagate, spese da pagare e stato di ogni condominio" width="1280" height="720" loading="lazy"></a>
-          <figcaption><strong>Tutti i condomini a colpo d'occhio</strong>Cassa, rate scadute non pagate, spese da pagare e quanto del preventivo è già speso, con in cima i condomini che richiedono attenzione.</figcaption></figure></li>
-        <li><figure><a href="schermata-chiusura-prova.png"><img src="schermata-chiusura-prova.png" alt="La chiusura di prova: opzioni per il preventivo dell'esercizio nuovo, cassa all'inizio, nuovo preventivo e conguagli" width="1280" height="1040" loading="lazy"></a>
-          <figcaption><strong>Chiusura di prova</strong>Prima di chiudere l'esercizio guardi come sarebbe l'anno dopo: cassa, conguagli, preventivo e rata di ogni unità. I dati non cambiano e la puoi rifare quante volte vuoi.</figcaption></figure></li>
-      </ul>
-      <ul class="schede" style="margin-top:1.6rem">
-        <li><strong>Dati da Danea Domustudio</strong>Chi usa Domustudio (il programma di MioCondominio) porta unità con proprietari e inquilini, anagrafiche, tabelle millesimali, fornitori e saldi precedenti dalle esportazioni Excel che Domustudio stesso produce.</li>
-        <li><strong>Anno contabile non solare</strong>L'esercizio può iniziare il primo di qualsiasi mese, per esempio da ottobre a settembre. Chiusura, preventivo e date delle rate seguono il periodo scelto, anche nell'esercizio di raccordo quando lo cambi.</li>
+      <ul class="schede">
+        <li><strong>Cruscotto dei condomini <small>· 0.5.11</small></strong>Tutti i condomini in una pagina, con quello che c'è da fare in ciascuno.</li>
+        <li><strong>Chiusura di prova <small>· 0.5.11</small></strong>Prima di chiudere l'esercizio guardi cassa, conguagli, preventivo e rate dell'anno dopo, senza cambiare i dati.</li>
+        <li><strong>Dati da Danea Domustudio <small>· prossima versione</small></strong>Chi usa Domustudio (il programma di MioCondominio) porta unità con proprietari e inquilini, anagrafiche, tabelle millesimali, fornitori e saldi precedenti dalle esportazioni Excel che Domustudio stesso produce.</li>
+        <li><strong>Anno contabile non solare <small>· 0.5.11</small></strong>L'esercizio può iniziare il primo di qualsiasi mese, per esempio da ottobre a settembre. Chiusura, preventivo e date delle rate seguono il periodo scelto, anche nell'esercizio di raccordo quando lo cambi.</li>
       </ul>
       <div class="portale-riquadro">
         <div>
@@ -224,19 +235,19 @@
   <section id="tempo" aria-labelledby="t-tempo">
     <div class="contenitore">
       <div class="intestazione-sezione">
-        <h2 id="t-tempo">Dove risparmi tempo</h2>
-        <p class="sotto">I lavori che di solito si fanno a mano, ogni mese e a fine anno.</p>
+        <h2 id="t-tempo">Excel o LeanCondominio?</h2>
+        <p class="sotto">Molti amministratori lavorano ancora con i fogli di calcolo. Ecco cosa cambia.</p>
       </div>
       <div class="tabella-scorre">
       <table class="confronto">
-        <thead><tr><th scope="col">Lavoro</th><th scope="col">Di solito</th><th scope="col">Con LeanCondominio</th></tr></thead>
+        <thead><tr><th scope="col"></th><th scope="col">Con Excel</th><th scope="col">Con LeanCondominio</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Fatture dei fornitori</th><td>Si ricopiano importo, fornitore e condominio</td><td>Il file XML o p7m si abbina da solo al condominio, con la voce di spesa già proposta</td></tr>
-          <tr><th scope="row">Letture dei contatori</th><td>Si ribattono dal file della ditta di contabilizzazione</td><td>Il file Excel o CSV si carica così com'è, anche con contatori nuovi</td></tr>
-          <tr><th scope="row">Riscaldamento e acqua calda</th><td>Un foglio di calcolo a parte per ogni condominio</td><td>Quota fissa e consumo divisi da soli (UNI 10200)</td></tr>
-          <tr><th scope="row">Rate e ritardi</th><td>Si confrontano a mano versamenti e scadenze</td><td>Chi è in ritardo e di quanto, avvisi con IBAN e causale</td></tr>
-          <tr><th scope="row">Consuntivo e chiusura</th><td>Conguagli calcolati e riportati all'anno dopo a mano</td><td>Conguagli per unità e saldi portati da soli al nuovo esercizio</td></tr>
-          <tr><th scope="row">Cambio di programma</th><td>Si reinseriscono anagrafiche, millesimi e saldi</td><td>Importazione da Excel o dal passaggio di consegne Zucchetti</td></tr>
+          <tr><th scope="row">Fatture dei fornitori</th><td>Si ricopiano a mano</td><td>L'XML si importa da solo</td></tr>
+          <tr><th scope="row">Letture dei contatori</th><td>Si ribattono dal file della ditta</td><td>Il file si carica così com'è</td></tr>
+          <tr><th scope="row">Riscaldamento</th><td>Un foglio per ogni condominio</td><td>Calcolo automatico UNI 10200</td></tr>
+          <tr><th scope="row">Morosi</th><td>Controllo manuale di versamenti e scadenze</td><td>Situazione sempre aggiornata</td></tr>
+          <tr><th scope="row">Chiusura annuale</th><td>Giorni di conguagli e riporti</td><td>Consuntivo pronto, saldi portati da soli</td></tr>
+          <tr><th scope="row">Errori di formula</th><td>Una cella sbagliata e il riparto non torna</td><td>Conti controllati al centesimo</td></tr>
         </tbody>
       </table>
       </div>
@@ -362,7 +373,7 @@
     <div class="contenitore">
       <div class="intestazione-sezione">
         <h2 id="t-scarica">Scarica LeanCondominio</h2>
-        <p class="sotto"><span class="versione">0.5.11 bozza</span> · 12 dicembre 2026 · gratuita per la prova · si aggiorna da sola</p>
+        <p class="sotto"><span class="versione">0.5.11 · accesso anticipato</span> · 12 dicembre 2026 · gratuita per la prova · si aggiorna da sola</p>
       </div>
       <ul class="schede">
         <li>
@@ -411,7 +422,7 @@
 </main>
 <footer>
   <div class="contenitore">
-    <span>© 2026 LeanCondominio · versione in bozza</span>
+    <span>© 2026 LeanCondominio · accesso anticipato</span>
     <span><a href="privacy.html">Privacy</a> · <a href="termini.html">Termini di servizio</a> · <a href="cancellazione.html">Cancellazione dei dati</a> · Della stessa linea: <a href="https://magazzino.chiaritu.it/">LeanSolo</a>, il magazzino dalle fatture elettroniche</span>
   </div>
 </footer>
