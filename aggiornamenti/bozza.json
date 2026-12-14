@@ -1,17 +1,17 @@
 {
-  "versione": "0.5.12-bozza",
-  "data": "2026-12-13",
-  "note": "Importazione da Danea Domustudio (MioCondominio): unità, anagrafiche, millesimi, fornitori e saldi.",
+  "versione": "0.5.13-bozza",
+  "data": "2026-12-14",
+  "note": "Importazione dal backup di Domustudio, esportazione in Excel e tabelle millesimali per palazzina.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.12-bozza/LeanCondominio-0.5.12-bozza-mac.zip",
-      "sha256": "21ea93c4361a2e7e55a2f3260a74dfadd17c4bfa52d407ed3a32bb46b2985068",
-      "dimensione": 14400947
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.13-bozza/LeanCondominio-0.5.13-bozza-mac.zip",
+      "sha256": "2e64b263bb8987719cd25f95a34ee02018afbfe3dc8991d7a6bd676d15e003e6",
+      "dimensione": 14757088
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.12-bozza/LeanCondominio-Setup-0.5.12-bozza.exe",
-      "sha256": "b818dd3164bc096924dc5a923f48cad4140e90a4540a1aa78c15b7a491d4f0ca",
-      "dimensione": 7301724
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.13-bozza/LeanCondominio-Setup-0.5.13-bozza.exe",
+      "sha256": "fb4397bc1f16cde07a125a21080df9e615613f819c8547b55b99e036dc9961b3",
+      "dimensione": 7417259
     }
   }
 }
