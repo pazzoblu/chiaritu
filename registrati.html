@@ -49,9 +49,9 @@
       <span class="aiuto" id="aiuto-studio">Per esempio «Studio Rossi Amministrazioni» o il tuo nome e cognome.</span>
     </div>
     <div class="campo">
-      <label for="partita_iva">Partita IVA</label>
-      <input id="partita_iva" name="partita_iva" inputmode="numeric" required maxlength="13" aria-describedby="aiuto-piva">
-      <span class="aiuto" id="aiuto-piva">11 cifre. Ogni partita IVA può fare una sola prova.</span>
+      <label for="partita_iva">Partita IVA o codice fiscale</label>
+      <input id="partita_iva" name="partita_iva" required maxlength="20" autocapitalize="characters" spellcheck="false" autocomplete="off" aria-describedby="aiuto-piva">
+      <span class="aiuto" id="aiuto-piva">La partita IVA (11 cifre) se sei un professionista o una società; il codice fiscale (16 caratteri) se amministri come persona fisica. Ognuno può fare una sola prova.</span>
     </div>
     <div class="campo">
       <label for="nome">Nome e cognome</label>
@@ -82,7 +82,7 @@
   var URL_REGISTRAZIONE = 'https://hgjkoupuoymmfllaqheb.supabase.co/functions/v1/leancondominio-registrazione';
   var T = {
     studio: 'Scrivi il nome dello studio.',
-    partita_iva: 'Scrivi la partita IVA.',
+    partita_iva: 'Scrivi la partita IVA o il codice fiscale.',
     nome: 'Scrivi il tuo nome e cognome.',
     email: 'Scrivi la tua email.',
     privacy: 'Per registrarti devi accettare termini di servizio e informativa privacy.',
