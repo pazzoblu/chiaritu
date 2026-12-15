@@ -1,17 +1,17 @@
 {
-  "versione": "0.5.14-bozza",
+  "versione": "0.5.15-bozza",
   "data": "2026-12-15",
-  "note": "Portale e versamenti anche per gli inquilini, causale standard del bonifico, comunicazione ai nuovi condòmini, fatture elettroniche dalle spese.",
+  "note": "Partita IVA o codice fiscale dello studio; importazione di fatture ed estratto conto dal menù Contabilità.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.14-bozza/LeanCondominio-0.5.14-bozza-mac.zip",
-      "sha256": "0ef85cafea5717c99604d5793673a8e60dd406aa86b3f5844dd99b62da846f45",
-      "dimensione": 14781209
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.15-bozza/LeanCondominio-0.5.15-bozza-mac.zip",
+      "sha256": "3b86edb4dca8c6c497addeb3dd848eb24aa2de38876c88d92ae51cebfb192ccb",
+      "dimensione": 14780237
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.14-bozza/LeanCondominio-Setup-0.5.14-bozza.exe",
-      "sha256": "e02baa8ac2ad5338a12c9e0cee9c290d88e7d8bec2fb4120944c0125fa99b9f7",
-      "dimensione": 7434764
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.15-bozza/LeanCondominio-Setup-0.5.15-bozza.exe",
+      "sha256": "3d3e76dc7d509ffb94c9ea5f246e7bfe7617343eb041651a1ee9931f1cfb94bf",
+      "dimensione": 7437976
     }
   }
 }
