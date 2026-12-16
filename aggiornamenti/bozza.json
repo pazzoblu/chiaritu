@@ -1,17 +1,17 @@
 {
-  "versione": "0.5.15-bozza",
-  "data": "2026-12-15",
-  "note": "Partita IVA o codice fiscale dello studio; importazione di fatture ed estratto conto dal menù Contabilità.",
+  "versione": "0.5.16-bozza",
+  "data": "2026-12-16",
+  "note": "Menù Contabilità con la sezione «Importazione dati»; i menù a tendina si aprono al passaggio del mouse.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.15-bozza/LeanCondominio-0.5.15-bozza-mac.zip",
-      "sha256": "3b86edb4dca8c6c497addeb3dd848eb24aa2de38876c88d92ae51cebfb192ccb",
-      "dimensione": 14780237
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.16-bozza/LeanCondominio-0.5.16-bozza-mac.zip",
+      "sha256": "a6f3148ad38d8f7566fcc58e0059909178809ad53dcd8a3f883beb5309b3e5ea",
+      "dimensione": 14798458
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.15-bozza/LeanCondominio-Setup-0.5.15-bozza.exe",
-      "sha256": "3d3e76dc7d509ffb94c9ea5f246e7bfe7617343eb041651a1ee9931f1cfb94bf",
-      "dimensione": 7437976
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.16-bozza/LeanCondominio-Setup-0.5.16-bozza.exe",
+      "sha256": "31c3c43d3b9bc773fc5dba2b1e11a7395380a4f7bb89bcc0e32a3df6324313c9",
+      "dimensione": 7437405
     }
   }
 }
