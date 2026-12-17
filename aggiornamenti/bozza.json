@@ -1,17 +1,17 @@
 {
-  "versione": "0.5.18-bozza",
+  "versione": "0.5.19-bozza",
   "data": "2026-12-17",
-  "note": "Esportazione dei dati in Excel o CSV, copie giornaliere su OneDrive e copia pianificata con Windows.",
+  "note": "Recupero dei dati da una copia, frequenza delle copie su OneDrive e impostazione delle copie al primo avvio.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.18-bozza/LeanCondominio-0.5.18-bozza-mac.zip",
-      "sha256": "ad80abc6042314c92846cd276d72f97a4ab80f3cbd464a56e7de9b3998788e5f",
-      "dimensione": 14957028
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.19-bozza/LeanCondominio-0.5.19-bozza-mac.zip",
+      "sha256": "b133fdae8f58fd8757c1ffb6b5aa31014fc62d8c5dff25537c3cdd59f8dd9604",
+      "dimensione": 15030266
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.18-bozza/LeanCondominio-Setup-0.5.18-bozza.exe",
-      "sha256": "dedd4409904dcd8b4b81a2f9e7f9f719eea626bf785b6211eb08d019a78fb697",
-      "dimensione": 7502947
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.19-bozza/LeanCondominio-Setup-0.5.19-bozza.exe",
+      "sha256": "edead5fd02809cec700ddefb983899df7b81983a73fc0a12bf9bc9f36b396a45",
+      "dimensione": 7534863
     }
   }
 }
