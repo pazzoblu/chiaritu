@@ -1,17 +1,17 @@
 {
-  "versione": "0.5.19-bozza",
-  "data": "2026-12-17",
-  "note": "Recupero dei dati da una copia, frequenza delle copie su OneDrive e impostazione delle copie al primo avvio.",
+  "versione": "0.5.20-bozza",
+  "data": "2026-12-21",
+  "note": "Assemblee di condominio: convocazione, avvisi, quorum, votazioni e verbale.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.19-bozza/LeanCondominio-0.5.19-bozza-mac.zip",
-      "sha256": "b133fdae8f58fd8757c1ffb6b5aa31014fc62d8c5dff25537c3cdd59f8dd9604",
-      "dimensione": 15030266
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.20-bozza/LeanCondominio-0.5.20-bozza-mac.zip",
+      "sha256": "b46e974be28202886abef764f4c183d906c1dea5054ee04621905a6d95dc4f09",
+      "dimensione": 15179331
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.19-bozza/LeanCondominio-Setup-0.5.19-bozza.exe",
-      "sha256": "edead5fd02809cec700ddefb983899df7b81983a73fc0a12bf9bc9f36b396a45",
-      "dimensione": 7534863
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-0.5.20-bozza/LeanCondominio-Setup-0.5.20-bozza.exe",
+      "sha256": "d64bd8e4fe8251416463f61abd69a92b588c859f603b66194929d20d4df84674",
+      "dimensione": 7562376
     }
   }
 }
