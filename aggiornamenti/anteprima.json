@@ -1,17 +1,17 @@
 {
-  "versione": "1.0.0-anteprima",
+  "versione": "1.0.1-anteprima",
   "data": "2026-12-22",
-  "note": "Versione 1.0 in anteprima: avvisi in PDF, invio per PEC o email ordinaria, assemblee complete.",
+  "note": "Grafica più pulita: menu principale nel pulsante ☰, menu più leggibili, indicatori colorati e tabelle più ariose.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.0-anteprima/LeanCondominio-1.0.0-anteprima-mac.zip",
-      "sha256": "1d5e2b840a839d1aae08acd9e19dd9cc2cd8016db2ea6abd2ec3482aad835f2c",
-      "dimensione": 15298440
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.1-anteprima/LeanCondominio-1.0.1-anteprima-mac.zip",
+      "sha256": "f8c270b15a2a2aafdf02263a9c9bdcc1261116077f1b26fd9a0bb04f0f03b56c",
+      "dimensione": 15312935
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.0-anteprima/LeanCondominio-Setup-1.0.0-anteprima.exe",
-      "sha256": "1c65d72938ad5604e3a99906c9e392d62db6a7db708a2e4d4f87e42742952bce",
-      "dimensione": 7617966
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.1-anteprima/LeanCondominio-Setup-1.0.1-anteprima.exe",
+      "sha256": "1f1b2fd3656bfa4d84fee131d92c674f6c795ba618b760b46a0a26524e381fed",
+      "dimensione": 7615831
     }
   }
 }
