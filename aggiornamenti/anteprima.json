@@ -1,17 +1,17 @@
 {
-  "versione": "1.0.3-anteprima",
+  "versione": "1.0.4-anteprima",
   "data": "2026-12-23",
-  "note": "Aspetto da programma da scrivania, più compatto e leggibile; le novità di ogni versione al primo avvio.",
+  "note": "Portale per i condòmini con il nuovo aspetto, più leggibile dal telefono.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.3-anteprima/LeanCondominio-1.0.3-anteprima-mac.zip",
-      "sha256": "9c656f365d257fdc10a193a5b73bce2425b26a4646bb740ca9371add303da102",
-      "dimensione": 15359659
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.4-anteprima/LeanCondominio-1.0.4-anteprima-mac.zip",
+      "sha256": "f5e4d34ec4418124abd94111b1a735f80a561d1bc38efc7a2e9dbe104d88cc0c",
+      "dimensione": 15359590
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.3-anteprima/LeanCondominio-Setup-1.0.3-anteprima.exe",
-      "sha256": "1b5a9f99a02b57ce546a8cea748904dfdf96d90f4c6965667be53c01b92d4877",
-      "dimensione": 7621872
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.4-anteprima/LeanCondominio-Setup-1.0.4-anteprima.exe",
+      "sha256": "c3edbca8f8dc8d35ca0e78d99a6a65105b914f28dfe7bb151d11afaa778d83d2",
+      "dimensione": 7619140
     }
   }
 }
