@@ -1,17 +1,17 @@
 {
-  "versione": "1.0.5-anteprima",
+  "versione": "1.0.6-anteprima",
   "data": "2026-12-25",
-  "note": "Al primo avvio recupera i dati dall'altra versione installata (sito o Store).",
+  "note": "Chiusura dell'esercizio anche con fatture non pagate: il resto si paga nell'anno nuovo.",
   "file": {
     "darwin": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.5-anteprima/LeanCondominio-1.0.5-anteprima-mac.zip",
-      "sha256": "0b9f6bab9e32142db137daa3c3e225a4a73fbbaef672bade8e7dcb3a17d543a9",
-      "dimensione": 15322998
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.6-anteprima/LeanCondominio-1.0.6-anteprima-mac.zip",
+      "sha256": "923a3fb788aa57a05e79c632b3f2c35d901f1854945dacc240b32559f533bcc5",
+      "dimensione": 15322925
     },
     "windows-amd64": {
-      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.5-anteprima/LeanCondominio-Setup-1.0.5-anteprima.exe",
-      "sha256": "a564b16b26df1c0a9e145aed57ca68f912e8adbf021abf11e37aaae9c201ce6e",
-      "dimensione": 7631305
+      "url": "https://github.com/pazzoblu/pazzoblu.github.io/releases/download/leancondominio-1.0.6-anteprima/LeanCondominio-Setup-1.0.6-anteprima.exe",
+      "sha256": "3abdef81ed62de8fe18b8c33455dccca171f42bc7a362509b62495680e22789b",
+      "dimensione": 7630987
     }
   }
 }
